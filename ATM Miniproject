@@ -1,0 +1,89 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Enter Account Number:");
+        int accNum = sc.nextInt();
+        
+        System.out.print("Enter Balance Amount:");
+        int balance = sc.nextInt();
+        sc.nextLine(); 
+        
+        System.out.print("Account Type:");
+        String accType = sc.nextLine();   
+        
+        System.out.print("Transaction Type:");
+        String Ttype = sc.nextLine(); 
+        
+        System.out.print("Transaction Amount:");
+        int Tamount = sc.nextInt();
+
+        if (accNum < 1000000 || accNum > 9999999) {
+            System.out.println("Invalid Account Number");
+            return;
+        }
+
+        if (accType.equalsIgnoreCase("savings")) {
+
+            if (Ttype.equalsIgnoreCase("withdraw")) {
+                if (Tamount % 100 != 0) {
+                    System.out.println("Invalid Amount");
+                } 
+                else if (balance - Tamount - 10 >= 1000) {
+                    balance = balance - Tamount - 10;
+                    System.out.println(balance);
+                } 
+                else {
+                    System.out.println("Insufficient Balance");
+                }
+            }
+
+            else if (Ttype.equalsIgnoreCase("deposit")) {
+                if (Tamount % 100 != 0) {
+                    System.out.println("Invalid Amount");
+                } 
+                else {
+                    int charge = (15 * Tamount) / 100;
+                    balance = balance + Tamount + charge;
+                    System.out.println(balance);
+                }
+            }
+        }
+
+        else if (accType.equalsIgnoreCase("current")) {
+
+            if (Ttype.equalsIgnoreCase("withdraw")) {
+                if (Tamount % 100 != 0) {
+                    System.out.println("Invalid Amount");
+                } 
+                else if (balance - Tamount - 25 >= 5000) {
+                    balance = balance - Tamount - 25;
+                    System.out.println(balance);
+                } 
+                else {
+                    System.out.println("Insufficient Balance");
+                }
+            }
+
+            else if (Ttype.equalsIgnoreCase("deposit")) {
+                if (Tamount % 100 != 0) {
+                    System.out.println("Invalid Amount");
+                } 
+                else {
+                    int charge = (15 * Tamount) / 100;
+                    balance = balance + Tamount + charge;
+                    System.out.println(balance);
+                }
+            }
+        }
+
+        else {
+            System.out.println("Invalid Account Type");
+        }
+
+        sc.close();
+    }
+}
